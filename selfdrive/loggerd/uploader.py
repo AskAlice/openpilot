@@ -90,10 +90,11 @@ class Uploader():
         continue
       if any(name.endswith(".lock") for name in names):
         continue
-
       for name in sorted(names, key=self.get_upload_sort):
         key = os.path.join(logname, name)
         fn = os.path.join(path, name)
+        if name.endswith(".bz2"):
+          os.remove(fn)
         # skip files already uploaded
         try:
           is_uploaded = getxattr(fn, UPLOAD_ATTR_NAME)
