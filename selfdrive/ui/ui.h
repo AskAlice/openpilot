@@ -22,13 +22,13 @@
 #include "selfdrive/common/util.h"
 #include "selfdrive/common/visionimg.h"
 
-#define COLOR_BLACK nvgRGBA(0, 0, 0, 255)
-#define COLOR_BLACK_ALPHA(x) nvgRGBA(0, 0, 0, x)
+#define COLOR_BLACK nvgRGBA(247, 118, 247, 255)
+#define COLOR_BLACK_ALPHA(x) nvgRGBA(247, 118, 247, x)
 #define COLOR_WHITE nvgRGBA(255, 255, 255, 255)
 #define COLOR_WHITE_ALPHA(x) nvgRGBA(255, 255, 255, x)
-#define COLOR_RED_ALPHA(x) nvgRGBA(201, 34, 49, x)
-#define COLOR_YELLOW nvgRGBA(218, 202, 37, 255)
-#define COLOR_RED nvgRGBA(201, 34, 49, 255)
+#define COLOR_RED_ALPHA(x) nvgRGBA(244, 75, 95, x)
+#define COLOR_YELLOW nvgRGBA(247, 118, 150, 255)
+#define COLOR_RED nvgRGBA(244, 75, 95, 255)
 
 typedef struct Rect {
   int x, y, w, h;
@@ -55,9 +55,9 @@ typedef enum UIStatus {
 } UIStatus;
 
 static std::map<UIStatus, NVGcolor> bg_colors = {
-  {STATUS_DISENGAGED, nvgRGBA(0x17, 0x33, 0x49, 0xc8)},
-  {STATUS_ENGAGED, nvgRGBA(0x17, 0x86, 0x44, 0xf1)},
-  {STATUS_WARNING, nvgRGBA(0xDA, 0x6F, 0x25, 0xf1)},
+  {STATUS_DISENGAGED, nvgRGBA(0x55, 0x4A, 0x7C, 0xc8)},
+  {STATUS_ENGAGED, nvgRGBA(0xF7, 0x76, 0xF7, 0xFF)},
+  {STATUS_WARNING, nvgRGBA(0xFF, 0x72, 0x70, 0xff)},
   {STATUS_ALERT, nvgRGBA(0xC9, 0x22, 0x31, 0xf1)},
 };
 
