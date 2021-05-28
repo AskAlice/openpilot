@@ -120,6 +120,8 @@ class Panda(object):
   SAFETY_VOLKSWAGEN_PQ = 21
   SAFETY_SUBARU_LEGACY = 22
   SAFETY_HYUNDAI_LEGACY = 23
+  SAFETY_HYUNDAI_COMMUNITY = 24
+  SAFETY_HYUNDAI_COMMUNITY_NONSCC = 25
 
   SERIAL_DEBUG = 0
   SERIAL_ESP = 1
@@ -179,7 +181,7 @@ class Panda(object):
                 self.bootstub = device.getProductID() == 0xddee
                 self.legacy = (device.getbcdDevice() != 0x2300)
                 self._handle = device.open()
-                if sys.platform not in ["win32", "cygwin", "msys", "darwin"]:
+                if sys.platform not in ["win32", "cygwin", "msys"]:
                   self._handle.setAutoDetachKernelDriver(True)
                 if claim:
                   self._handle.claimInterface(0)
@@ -332,8 +334,8 @@ class Panda(object):
   # ******************* health *******************
 
   def health(self):
-    dat = self._handle.controlRead(Panda.REQUEST_IN, 0xd2, 0, 0, 43)
-    a = struct.unpack("<IIIIIIIIBBBBBBBHBB", dat)
+    dat = self._handle.controlRead(Panda.REQUEST_IN, 0xd2, 0, 0, 41)
+    a = struct.unpack("IIIIIIIIBBBBBBBBB", dat)
     return {
       "uptime": a[0],
       "voltage": a[1],
@@ -350,9 +352,8 @@ class Panda(object):
       "car_harness_status": a[12],
       "usb_power_mode": a[13],
       "safety_mode": a[14],
-      "safety_param": a[15],
-      "fault_status": a[16],
-      "power_save_enabled": a[17]
+      "fault_status": a[15],
+      "power_save_enabled": a[16]
     }
 
   # ******************* control *******************
