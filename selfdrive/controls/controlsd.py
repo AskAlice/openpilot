@@ -108,9 +108,9 @@ class Controls:
     self.mads_disengage_lateral_on_brake = params.get_bool("DisengageLateralOnBrake")
     self.mads_dlob = self.enable_mads and self.mads_disengage_lateral_on_brake
     self.mads_ndlob = self.enable_mads and not self.mads_disengage_lateral_on_brake
-    if self.enable_mads and self.disengage_on_accelerator:
-      params.put("DisengageOnAccelerator", False)
-      self.disengage_on_accelerator = False
+    # if self.enable_mads and self.disengage_on_accelerator:
+    #   params.put("DisengageOnAccelerator", False)
+      # self.disengage_on_accelerator = False
     self.toyota_force_sng = params.get_bool("ToyotaForceSnG")
     self.CP.alternativeExperience = 0
     if not self.disengage_on_accelerator:
